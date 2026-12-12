@@ -100,6 +100,20 @@ Running.
 
 Proceed to [Verifying the installation](#verifying-the-installation).
 
+### Windows - Uninstallation
+
+To remove Podman Desktop, firstly quit the application. Then open Windows
+Settings and under Apps > Installed app search "podman". Use the three dots ...
+next to Podman CLI and Podman Desktop to uninstall both components. If you are
+uninstalling to complete a fresh installation, you may want to clear the
+Podman Desktop settings saved for your user, by opening the File explorer
+and deleting
+```
+%USERPROFILE%\.local\share\containers\podman-desktop\configuration\settings.json
+```
+If you also want to remove WSL, run Windows PowerShell as Administrator and
+enter `wsl --uninstall`.
+
 ### MacOS
 
 #### Pre-installation: Rosetta 2
@@ -109,7 +123,7 @@ running containers built for Windows/Linux (x64-64) hardware. To install
 Rosetta, or confirm it is already installed, open a Terminal application and
 enter:
 ```
-softwareupdate –install-rosetta
+softwareupdate –-install-rosetta
 ```
 
 You may be required to authorise the installation with an administrators
@@ -161,6 +175,31 @@ Running.
 ![MacOS Installation - Checking Podman Machine in Resources](assets/macos/08.png)
 
 Proceed to [Verifying the installation](#verifying-the-installation).
+
+### MacOS - Uninstallation
+First, Quit Podman Desktop and ensure it isn't running in the background (if
+the Podman Desktop icon is on the Control Centre, open it then Quit via
+the App Menu in the top left of the system Menu bar).
+
+Next, open Finder and navigate to Applications. Right-click the Podman Desktop
+icon and Move to Trash. If you are removing Podman Desktop to do a clean
+installation, it can also be useful to remove the applications setting file 
+from a terminal:
+```bash
+rm ~/.local/share/containers/podman-desktop/configuration/settings.json
+```
+
+Assuming you want to remove Podman entirely, open a Terminal 
+and delete any podman machines that
+were created during setup with:
+```bash
+podman machine reset --force
+```
+Finally, to remove podman itself,
+```bash
+sudo rm -rf /opt/podman
+```
+Note this required sudo (admin) privildeges.
 
 ### Linux
 
@@ -219,6 +258,24 @@ flatpak update --user io.podman_desktop.PodmanDesktop
 ```
 
 Proceed to [Verifying the installation](#verifying-the-installation).
+
+### Linux - Uninstallation 
+
+To uninstall, firstly remove the Podman Desktop flatpak installation:
+```bash
+flatpak remove --user io.podman_desktop.PodmanDesktop
+```
+
+You can then remove Podman, and optionally flatpak:
+```bash
+sudo apt remove podman flatpak
+```
+You may also want to remove the local configuration folder:
+```bash
+rm -rf ~/.local/share/containers/podman-desktop
+```
+
+
 
 #### Troubleshooting Linux
 If you find Podman Desktop won't launch on a remote desktop with an authorisation error, you
