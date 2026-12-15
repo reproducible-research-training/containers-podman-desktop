@@ -1,6 +1,6 @@
 # Container for Reproducible Research 
 
-[reproducible-research-training.github.io/containers-course/](https://reproducible-research-training.github.io/containers-course/)
+[reproducible-research-training.github.io/containers-podman-desktop/](https://reproducible-research-training.github.io/containers-podman-desktop/)
 
 A [Quarto](https://quarto.org) book based on the UoC lesson template from [Reproducible Research Cambridge](https://www.reproducibleresearchcambridge.co.uk/).
 
