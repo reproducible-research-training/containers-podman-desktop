@@ -32,7 +32,7 @@ By the end of this module, you will:
   containers offer a solution
 - Understand core container concepts: images, containers, layers, runtimes and
   registries
-- Run a container image from an online registry on your computer
+- Be able to run a container image from an online registry on your computer
 - Know how to connect storage and system devices (e.g., GPUs) to containers
 - Be confident managing the lifecycle of a container, and providing your own
   start-up commands

@@ -26,15 +26,15 @@ dependencies were included during the build. This means it can be shared and
 run directly on different computers *without* any installation steps:
 a new user simply *pulls* (downloads) the image from a *registry*, which
 acts as an online software library for
-images, and a container *runtime* such as Podman runs it. Each running instance
+images, and a container *engine* (or runtime) such as Podman runs it. Each running instance
 of an image is one *container*.
 
-The runtime reads the image and launches the application in a new environment,
+The container engine reads the image and launches the application in a new environment,
 which is mostly isolated from the rest of your system. The container has its
 own filesystem, and by default its processes cannot see processes outside it.
 In practice, you often want to share things with the application, such as
-data files and network ports, or run extra commands inside it. The runtime
-provides the interface between the containerised application and your system.
+data files and network ports, or run extra commands inside it. The container
+engine provides the interface between the containerised application and your system.
 
 ![Schematic for the lifecycle of containerised softare, from the left: a
 Containerfile defines an image that is published to an online registry (cloud).
@@ -75,18 +75,19 @@ involve both kinds of virtualisation!
 
 ## Putting it all together
 
-A **container** is an isolated, running instance of an application together with
-its environment. The key terms are:
+A **container** is an _instance_ of an application and 
+its environment that can be created, run, stopped and destroyed.
+The key terms are:
 
 - **Containerfile:** a text file of build instructions
 - **Image:** an immutable package, built from a Containerfile, containing the
   application and its dependencies
 - **Registry:** an online store from which images are published and pulled
-- **Container runtime:** the software, such as Podman, that runs images as
+- **Container engine:** the software, such as Podman, that runs images as
   containers
 
 A user needs only a container runtime in order to run an image in a container.
-Since runtimes such as Podman can be installed on every major operating
+Since container engines such as Podman can be installed on every major operating
 system, this makes containerised software highly accessible. For this
 reason  containers have become a widely adopted mode of distributing software.
 Barriers around installation are removed, and the repeatable, sandboxed environment

@@ -36,7 +36,7 @@ is forwarded to the connected port inside the container, and vice versa.
 
 Normally, Podman Desktop detects the ports the container needs published
 and automatically sets up the port mapping when you create a container.
-If you try to create another container from the `01-container-demo` image,
+If you try to create another container from the `container-welcome-demo` image,
 you will see that the *Create a container from image...* page has
 port `80` (the nginx web server inside the container) mapped to port `9000`
 on your computer. This is why opening `localhost:9000` in your browser reached
@@ -46,7 +46,7 @@ ordinary users. If you change `9000`, for example to `9500`,
 the web page will be found at the new port instead. This may be necessary if you
 know another application on your computer is already using `9000`.
 
-![Port mapping for `01-container-demo` when creating a container](assets/first-container-port-mapping.png)
+![Port mapping for `container-welcome-demo` when creating a container](assets/first-container-port-mapping.png)
 
 ## Storage
 
@@ -165,8 +165,8 @@ install the toolkit and generate the CDI file
 
 To try GPU passthrough, go to the Images pane and Pull
 `docker.io/nvidia/cuda:12.6.3-base-ubuntu24.04` in Podman Desktop. Create a
-container named `gpu-demo` with the command `sleep infinity`, which will keep
-the container running until it you stop it. Switch to the *Advanced* tab and,
+container named `gpu-demo`, leaving the default startup command `/bin/bash`, which will keep
+a shell running inthe container running until it you stop it. Switch to the *Advanced* tab and,
 in the left-hand *Devices* field,
 enter `nvidia.com/gpu=all` exactly. You do not need to fill in the right-hand
 field or edit any of the checkboxes. Start the container, click on its entry in
@@ -177,15 +177,6 @@ output as when the command is run outside a container.
 ![Creating a container with the NVIDIA device setting](assets/nvidia-create.png)
 
 ![`nvidia-smi` output in a container with `Devices: nvidia.com/gpu=all`](assets/nvidia-smi.png)
-
-::: {.callout-note collapse=true}
-## Why `sleep infinity`?
-
-There appears to be a bug in Podman Desktop: the *Use TTY* option (under
-*Advanced*) is not respected when adding a GPU under *Devices*.
-It is therefore necessary to use a command that runs indefinitely to keep the
-container open, unlike in our earlier busybox examples.
-:::
 
 #### Cleanup
 As the Nvidia Cuda image is quite large (230MB), we recommend deleting both the
