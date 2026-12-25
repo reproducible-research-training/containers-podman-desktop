@@ -87,8 +87,8 @@ which defines the standard used by both Docker and Podman.
 
 ### `FROM`
 
-This sets the base image for the instructions that follow. The build processes
-starts with `FROM`. For large or complex images, the build can be split into
+This sets the base image at the start of the build.
+For large or complex images, the build can be split into
 several *stages* using multiple `FROM` instructions, with later stages able to
 use files from earlier ones. For this course, `FROM` appears once, on the
 first line.
@@ -117,6 +117,15 @@ container when it runs. If the directory does not exist, it is created.
 This sets an environment variable, a named setting that programs can read. Unlike
 `RUN`, its effect persists into the running container as well as later build
 steps. The `ARG` instruction can be used to set variables for the build only.
+
+### `EXPOSE`
+
+This is used to document that a containerised application listens on a network
+port. It does not actually publish the port onto the host network, which is the
+responsibility of the container engine. Note this instruction is the means by
+which Podman knew to suggest port `80` of our `container-welcome-demo` web
+application should be mapped to a `localhost` port in [Running Containers
+I](../01-introduction/running-containers.qmd).
 
 ### `CMD` and `ENTRYPOINT`
 
