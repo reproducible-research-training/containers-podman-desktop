@@ -10,7 +10,7 @@ To assemble a container image, Podman reads instructions from a text file with a
 particular syntax called a `Containerfile`. The syntax matches that used by
 Docker, and the file may equally be named `Dockerfile`. Broadly, a Containerfile
 starts from a *base image* that provides an operating system, and then runs
-*instructions* that:
+through instructions that:
 
 - Install dependencies and required libraries
 - Add application software

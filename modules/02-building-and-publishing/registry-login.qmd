@@ -63,7 +63,11 @@ You should be all set for the rest of the Module.
 Check that:
 
 - the password you entered is the full token, including its `ghp_` prefix
-- the token has not expired
-- the token, as shown in your GitHub Developer Settings, has read and write
-  access to packages
+- the token, as shown at
+  [github.com/settings/tokens](https://github.com/settings/tokens), has not expired
+- the token, as shown at
+  [github.com/settings/tokens](https://github.com/settings/tokens), has *write:packages*
+- the GitHub username in the image identifier (`ghcr.io/<username>/<image>`)
+  matches the username you entered in Podman Desktop, or is an organisational
+  account which has packages enabled 
 :::
