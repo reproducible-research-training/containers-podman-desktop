@@ -1,0 +1,20 @@
+FROM python:3.13.18-slim-trixie
+
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY script.py .
+
+CMD ["python", "script.py"]
+
+LABEL org.opencontainers.image.title="python-demo" \
+      org.opencontainers.image.description="Demo python app to estimate pi" \
+      org.opencontainers.image.version="0.0.1" \
+      org.opencontainers.image.authors="Piper Fowler-Wright" \
+      org.opencontainers.image.source="https://github.com/piperfw/podman-desktop-course" \
+      org.opencontainers.image.licenses="AGPL-3.0-or-later"
