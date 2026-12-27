@@ -1,11 +1,13 @@
-FROM quay.io/jupyter/scipy-notebook
+FROM quay.io/jupyter/scipy-notebook:lab-4.7.0
 
-LABEL org.opencontainers.image.title="piperfw's JupyterLab"
-LABEL org.opencontainers.image.description="JupyterLab with the Gruvbox theme plus Git and GitHub extension"
-LABEL org.opencontainers.image.source="https://github.com/reproducible-research-training/containers-podman-desktop"
+COPY requirements.txt .
 
 # Theme: https://github.com/seungchanghan/jupyterlab-gruvbox
 # Git extension:: https://github.com/jupyterlab/jupyterlab-git
 # GitHub extension: https://pypi.org/project/jupyterlab-github/
-RUN pip install --no-cache-dir jupyterlab-gruvbox==0.1.0 jupyterlab-git==0.55.0 jupyterlab-github==4.0.0
+RUN pip install --no-cache-dir -r requirements.txt
+
 COPY overrides.json /opt/conda/share/jupyter/lab/settings/overrides.json
+
+LABEL org.opencontainers.image.title="piperfw's Jupyterlab" \
+      org.opencontainers.image.description="JupyterLab with Gruvbox theme plus Git and GitHub extensions"
