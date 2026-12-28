@@ -32,7 +32,7 @@ By the end of this module, you will:
   automatically
 - Understand how testing may fit in before and after an image is built
 - Be able to set image metadata and package versions dynamically using build
-  argument
+  arguments
 - Know best practices for developing and sharing research software with
   containers
 - Recognise the use case for related tools: Podman Compose, Apptainer and Kubernetes

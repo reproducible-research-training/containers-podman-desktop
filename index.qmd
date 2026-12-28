@@ -73,6 +73,6 @@ Python → Git and Command Line → Testing → **Containers** → Kubernetes
 
 As such, it may draw on some understanding from the previous courses, in
 particular of basic Python and Shell (Bash). Module 3 will also make use of
-GitHub Workflows, as introduced in the *Testing* course.  However, every case,
+GitHub Workflows, as introduced in the *Testing* course.  However, in every case,
 full code snippets and explanations will be provided for those not familiar with
 these aspects.
