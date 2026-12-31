@@ -63,7 +63,7 @@ This can then be used in a build step such as:
             --build-arg VERSION="$VERSION" \
             --build-arg REVISION="$GITHUB_SHA" \
             -t python-demo:"$VERSION" \
-            -t python-demo:sha-"${GITHUB_SHA::7}" \
+            -t python-demo:sha-"${GITHUB_SHA}" \
             -t python-demo:latest .
 ```
 Here we add the version as a tag, but also a tag with the Git commit hash (SHA) via the
@@ -71,7 +71,37 @@ Here we add the version as a tag, but also a tag with the Git commit hash (SHA) 
 identifies the exact state of the repository when the workflow is run.
 As a reminder, multiple tags can refer to the same version of an image.
 
-Second, the `--build-arg` options make the
+We also need to update the publish step:
+
+```yaml
+      - name: Tag and push image
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}
+          for TAG in "${VERSION}" sha-"${GITHUB_SHA}" latest; do
+            podman tag "python-demo:$TAG" "$IMAGE:$TAG"
+            podman push "$IMAGE:$TAG"
+          done
+```
+
+::: {.callout-tip collapse=true}
+## Redundant Tags
+It is unnecessary to assign sulphite tags in the `Build image` step. We could
+reduce the run command to
+```yaml
+          podman build \
+            --build-arg VERSION="$VERSION" \
+            --build-arg REVISION="$GITHUB_SHA" \
+            -t python-demo:"$VERSION" .
+```
+provided we updated the loop in the `Tag and push image` step to container
+```yaml
+			podman tag "python-demo:$VERSION" "$IMAGE:$TAG"
+```
+:::
+
+Finally, the `--build-arg` options make the
 variables available inside the
 `Containerfile`, where they can be used to set labels
 automatically:
@@ -79,8 +109,9 @@ automatically:
 ```dockerfile
 ARG VERSION
 ARG REVISION
-LABEL org.opencontainers.image.version="${VERSION}"
-LABEL org.opencontainers.image.revision="${REVISION}"
+LABEL ... # existing lines 
+    org.opencontainers.image.version="${VERSION}" \
+    org.opencontainers.image.revision="${REVISION}"
 ```
 You can update the `version` label and add the `revision` label to your `Containerfile`
 now and rebuild using the 'Build Container Image' workflow. Note to resolve correctly the `ARG` lines must exist and must come after the `FROM`
@@ -91,7 +122,7 @@ Each image will now have three tags: with different jobs:
 | Tag | Meaning |
 |---|---|
 | `0.0.1` | A named release |
-| `sha-1a2b3c4` | The exact commit it was built from |
+| `sha-1a2b3c4...` | The exact commit it was built from |
 | `latest` | The newest build (unreliable) |
 
 ::: {.callout-tip collapse=true}

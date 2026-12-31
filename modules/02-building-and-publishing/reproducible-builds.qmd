@@ -13,7 +13,7 @@ obtains an identical copy of the software and, in most cases, consistent runtime
 behaviour.
 
 For a publication, a single, well-annotated image may be sufficient. We
-discuss how to record information about an image, in the form of *labels*,
+discuss how to record information about an image, in the form of *annotations*,
 below. In most cases, however, you will want images that can be *rebuilt*,
 either to apply security patches to packages your application depends on, or to
 release a new version with more features or bug fixes. Providing a rebuildable
@@ -51,8 +51,7 @@ such as a particular Python environment used for a study in a paper.
 Use only publicly accessible packages and source
 URLs, and add any local files you `COPY` into the image to the same repository:
 an image that depends on a file stored only on your own computer cannot be
-rebuilt
-by others.
+rebuilt by others.
 
 ## Pinning dependencies
 
@@ -207,27 +206,29 @@ The Open Container Initiative (OCI) defines standard label names [2].
 Here is a set for our demo image:
 
 ```dockerfile
-LABEL org.opencontainers.image.title="python-demo"
-LABEL org.opencontainers.image.description="Demo Python app to estimate pi"
-LABEL org.opencontainers.image.version="0.0.1"
-LABEL org.opencontainers.image.authors="Your Name"
-LABEL org.opencontainers.image.source="https://github.com/username/python-demo"
-LABEL org.opencontainers.image.licenses="MIT"
+LABEL org.opencontainers.image.title="python-demo" \
+      org.opencontainers.image.description="Demo Python app to estimate pi" \
+      org.opencontainers.image.version="0.0.1" \
+      org.opencontainers.image.authors="Your Name" \
+      org.opencontainers.image.source="https://github.com/username/python-demo" \
+      org.opencontainers.image.licenses="MIT"
 ```
-
-The `licenses` label takes an [SPDX licence identifier](https://spdx.org/licenses/),
+Here we used line continuation characters `\` 
+to write multiple annotations under one instruction, but you can equally using
+separate `LABEL` instructions per annotation.
+The `licenses` annotation takes an [SPDX licence identifier](https://spdx.org/licenses/),
 such as `MIT`.
 
 These should be placed near the end of the `Containerfile`, so that changing them does not
 force the slow steps before them to run again. Registries and tools read these
-labels. GitHub, for example, uses the description label as the package
+annotations. GitHub, for example, uses the description annotation as the package
 description, and prompts you to add one if it is missing:
 
 ![Version 0.0.1 of `python-demo` with description, linked repository and MIT license](assets/github-description-and-license.png)
 
 ### Further considerations
 
-Some labels record the *provenance* of an image, meaning where it came from and
+Some annotations record the *provenance* of an image, meaning where it came from and
 how it was made: `source`, `version`, `revision` (the commit it was built from)
 and `created` (the build time) [2].
 These are easily left out of date when building and pushing manually. In the next module we look at 
@@ -280,7 +281,7 @@ Containers](building.qmd) more repeatable and identifiable, then republish it.
 7. Push the new image, as in [Publishing Images](publishing.qmd).
 
 **Check your work.** On your GitHub package page, you should see the new `0.0.1`
-tag and the description from your label, with other labels included in the 
+tag and the description from your annotation, with other annotations included in the 
 image manifest GitHub renders. You can compare your `0.0.1` package
 to [this example](https://github.com/piperfw/podman-desktop-course/pkgs/container/python-demo/1400793660?tag=latest).
 Note that `latest` still appears as a separate package version from the 

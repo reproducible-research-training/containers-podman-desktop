@@ -287,6 +287,8 @@ RUN chmod +x entrypoint.sh
 ENTRYPOINT ["/app/entrypoint.sh"]
 CMD ["python", "script.py"]
 ```
+**N.B.** When copying two files, the destination must end with a trailing slash,
+`./`.
 
 ::: {.callout-note collapse=true}
 ## Updated Containerfile
@@ -308,7 +310,10 @@ CMD ["python", "script.py"]
 :::
 
 The `chmod` command marks `entrypoint.sh` as executable, which is a necessary
-step for it to be run as a bash script on Linux. Commit both files and run the
+step for it to be run as a bash script on Linux. Alternatively, you can specify 
+`--chmod=755` as an option to the `COPY` instruction.
+
+Commit both files and run the
 workflow again. The log for the smoke test step now begins with the start-up
 checks, followed by the script's output. The same checks would appear if you now pulled and
 run the image in Podman Desktop.
