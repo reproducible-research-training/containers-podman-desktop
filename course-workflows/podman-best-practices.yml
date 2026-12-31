@@ -1,0 +1,46 @@
+name: Build container image
+on: 
+  workflow_dispatch:
+   inputs:
+     version:
+       description: Semantic version for image (e.g., 0.0.1)
+       type: string
+       required: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Run tests
+        run: echo "No tests created yet"
+        
+  build-and-publish-container:
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions:
+      packages: write
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+      - name: Build image
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          podman build \
+            --build-arg VERSION="${VERSION}" \
+            -t python-demo:"${VERSION}" \
+            -t python-demo:latest .
+      - name: Smoke test image
+        run: podman run python-demo:latest
+        timeout-minutes: 2
+      - name: Log in to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u ${{ github.actor }} --password-stdin
+      - name: Tag and push image
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}
+          for TAG in "${VERSION}" latest; do
+            podman tag "python-demo:${VERSION}" "$IMAGE:$TAG"
+            podman push "$IMAGE:$TAG"
+          done
